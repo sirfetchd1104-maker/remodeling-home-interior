@@ -6,7 +6,22 @@
   <title>타일 시뮬레이터</title>
   <meta name="description" content="리모델링 전 타일 시공을 3D로 미리 확인하세요" />
   <meta name="theme-color" content="#151719" />
+  <link rel="stylesheet" href="../css/common.css" />
   <link rel="stylesheet" href="./src/style.css" />
+  <style>
+    /* 시뮬레이터에서 헤더를 fixed로 고정 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+    }
+    /* 헤더 높이(64px)만큼 패널/툴바 아래로 */
+    .panel        { top: calc(64px + 16px); max-height: calc(100vh - 64px - 32px); }
+    .toolbar      { top: calc(64px + 12px); }
+    .mode-banner  { top: calc(64px + 8px); }
+  </style>
   <script type="importmap">
     {
       "imports": {
@@ -17,6 +32,7 @@
   </script>
 </head>
 <body>
+  <div id="header-placeholder"></div>
   <div id="app">
     <canvas id="scene"></canvas>
 
@@ -316,5 +332,10 @@
   </div>
 
   <script type="module" src="./src/main.js"></script>
+  <script>
+    fetch('../components/header.html')
+      .then(r => r.text())
+      .then(html => { document.getElementById('header-placeholder').innerHTML = html; });
+  </script>
 </body>
 </html>
