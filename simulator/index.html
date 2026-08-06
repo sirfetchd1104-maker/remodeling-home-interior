@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>타일 시뮬레이터</title>
+  <meta name="description" content="리모델링 전 타일 시공을 3D로 미리 확인하세요" />
+  <meta name="theme-color" content="#151719" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <!-- 모드 배너 -->
+    <div id="modeBanner" class="mode-banner" hidden></div>
+
+    <!-- 상단 툴바 -->
+    <div class="toolbar" id="toolbar">
+      <button id="undoBtn" class="toolbar-btn" title="실행 취소 (Ctrl+Z)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+      </button>
+      <button id="redoBtn" class="toolbar-btn" title="다시 실행 (Ctrl+Y)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+      </button>
+      <span class="toolbar-divider"></span>
+      <button id="saveBtn" class="toolbar-btn" title="저장">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      </button>
+      <button id="resetBtn" class="toolbar-btn" title="초기화">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+      </button>
+      <span class="toolbar-divider"></span>
+      <button id="screenshotBtn" class="toolbar-btn" title="스크린샷">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button id="estimateBtn" class="toolbar-btn" title="수량/견적">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="8" y1="21" x2="8" y2="3"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="2" y1="15" x2="22" y2="15"/><line x1="14" y1="9" x2="14" y2="21"/></svg>
+      </button>
+      <button id="shareBtn" class="toolbar-btn" title="링크 공유">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <span class="toolbar-divider"></span>
+      <button id="viewTop" class="toolbar-btn" title="위에서">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><line x1="12" y1="5" x2="12" y2="3"/><polyline points="9 6 12 3 15 6"/></svg>
+      </button>
+      <button id="viewFront" class="toolbar-btn" title="정면">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+      </button>
+      <button id="viewCorner" class="toolbar-btn" title="코너">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </button>
+      <span class="toolbar-divider"></span>
+      <button id="toggleLabelsBtn" class="toolbar-btn active" title="오브젝트 이름 표시">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+      </button>
+    </div>
+
+    <!-- 왼쪽 패널 -->
+    <aside class="panel panel-left" id="leftPanel">
+      <!-- 패널 헤더 -->
+      <header class="panel-header">
+        <h1 class="brand">타일 시뮬레이터</h1>
+        <button id="panelCollapseBtn" class="panel-collapse-btn" title="패널 숨기기">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </header>
+
+      <!-- 탭 바 -->
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-tab="space">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          공간
+        </button>
+        <button class="panel-tab" data-tab="tile">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          타일
+        </button>
+        <button class="panel-tab" data-tab="place">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><path d="M12 8v13"/><path d="M5 3H2v3"/><path d="M22 3h-3v3"/><path d="M5 21H2v-3"/><path d="M22 21h-3v-3"/></svg>
+          배치
+        </button>
+      </div>
+
+      <!-- 탭 콘텐츠: 공간 -->
+      <div class="tab-content active" data-tab="space">
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">공간 설정</h2>
+          <div class="field">
+            <label class="field-label" for="roomPreset">프리셋</label>
+            <select id="roomPreset" class="field-control"></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="roomWidth">가로(mm)</label>
+              <input id="roomWidth" type="number" class="field-control" value="2000" min="500" max="10000" step="100" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="roomDepth">세로(mm)</label>
+              <input id="roomDepth" type="number" class="field-control" value="2000" min="500" max="10000" step="100" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="roomHeight">높이(mm)</label>
+              <input id="roomHeight" type="number" class="field-control" value="2400" min="1000" max="5000" step="100" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">면 선택 / 표시</h2>
+          <div id="surfaceSelector" class="surface-selector"></div>
+        </section>
+      </div>
+
+      <!-- 탭 콘텐츠: 타일 -->
+      <div class="tab-content" data-tab="tile">
+        <!-- 편집 중인 면 뱃지 -->
+        <div class="active-surface-badge">
+          <span class="active-surface-dot" id="activeSurfaceDot"></span>
+          <span class="active-surface-label">편집 중: </span>
+          <span class="active-surface-name" id="activeSurfaceName">바닥</span>
+        </div>
+
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">타일 선택</h2>
+          <div id="tileGrid" class="tile-swatch-grid"></div>
+          <div class="field" style="margin-top: 6px;">
+            <label class="upload-btn" for="tileImageUpload">
+              <span>+ 이미지 업로드</span>
+              <input id="tileImageUpload" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="field" style="margin-top: 6px;">
+            <button id="applyToAllBtn" class="action-btn">모든 면에 동일 타일 적용</button>
+          </div>
+          <div class="field-row" style="margin-top: 8px;">
+            <div class="field">
+              <label class="field-label" for="tileWidth">타일 가로(mm)</label>
+              <input id="tileWidth" type="number" class="field-control" value="300" min="50" max="1200" step="10" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="tileHeight">타일 세로(mm)</label>
+              <input id="tileHeight" type="number" class="field-control" value="300" min="50" max="1200" step="10" />
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">패턴</h2>
+          <div id="patternGrid" class="pattern-grid"></div>
+        </section>
+
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">줄눈</h2>
+          <div class="field">
+            <label class="field-label" for="groutWidth">폭: <span id="groutWidthValue">2</span>mm</label>
+            <input id="groutWidth" type="range" class="field-range" value="2" min="1" max="5" step="0.5" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="groutColor">색상</label>
+            <input id="groutColor" type="color" class="field-color" value="#808080" />
+          </div>
+        </section>
+
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">바닥 단차</h2>
+          <button id="stepAddBtn" class="action-btn">+ 단차 추가</button>
+          <div id="stepList" class="item-list" style="margin-top: 6px;">
+            <span class="step-empty">단차 없음</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 탭 콘텐츠: 배치 -->
+      <div class="tab-content" data-tab="place">
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">문 배치</h2>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="doorWidth">폭(mm)</label>
+              <input id="doorWidth" type="number" class="field-control" value="900" min="400" max="2000" step="50" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="doorHeight">높이(mm)</label>
+              <input id="doorHeight" type="number" class="field-control" value="2100" min="1000" max="2800" step="50" />
+            </div>
+          </div>
+          <button id="doorPlaceModeBtn" class="action-btn">벽을 클릭하여 문 배치</button>
+          <div id="doorList" class="item-list">
+            <span class="door-empty">배치된 문 없음</span>
+          </div>
+        </section>
+
+        <section class="panel-section accordion open">
+          <h2 class="section-title accordion-toggle">오브젝트 배치</h2>
+          <div id="objectGrid" class="object-grid"></div>
+          <button id="placeModeBtn" class="action-btn" style="margin-top: 6px;">배치 모드</button>
+          <div class="field" style="margin-top: 6px;">
+            <label class="upload-btn" for="glbUpload">
+              <span>+ GLB 모델 업로드</span>
+              <input id="glbUpload" type="file" accept=".glb,.gltf" hidden />
+            </label>
+          </div>
+          <div id="objectList" class="item-list" style="margin-top: 6px;">
+            <span class="obj-empty">배치된 오브젝트 없음</span>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- 패널 열기 버튼 (패널 숨김 시 표시) -->
+    <button id="panelOpenBtn" class="panel-open-btn" title="패널 열기" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- 오른쪽 컨텍스트 패널 -->
+    <aside class="panel panel-right" id="rightPanel">
+
+      <!-- 정보 섹션 (오브젝트 미선택 시) -->
+      <div id="rightPanelInfo">
+        <div class="context-section-title">현재 면</div>
+        <div class="context-surface-row">
+          <span class="context-surface-dot" id="contextSurfaceDot"></span>
+          <span class="context-surface-name" id="contextSurfaceName">바닥</span>
+        </div>
+
+        <div class="context-divider"></div>
+
+        <div class="context-section-title">공간 정보</div>
+        <dl class="info-list">
+          <dt>방 크기</dt>
+          <dd id="infoRoomSize">2000 × 2000 × 2400 mm</dd>
+          <dt>타일 크기</dt>
+          <dd id="infoTileSize">300 × 300 mm</dd>
+          <dt>패턴</dt>
+          <dd id="infoPattern">통줄눈</dd>
+        </dl>
+      </div>
+
+      <!-- 인스펙터 섹션 (오브젝트 선택 시) -->
+      <div id="objectInspector" hidden>
+        <div class="context-section-title inspector-title-row">
+          <span id="inspectorName" class="inspector-name-inline"></span>
+          <button id="inspectorClose" class="inspector-close-inline">&times;</button>
+        </div>
+
+        <div class="inspector-body">
+          <div class="inspector-group">
+            <div class="inspector-group-title">위치 (mm)</div>
+            <div class="inspector-row">
+              <label class="inspector-field">
+                <span>X</span>
+                <input id="inspectorX" type="number" class="inspector-input" step="10" />
+              </label>
+              <label class="inspector-field">
+                <span>Z</span>
+                <input id="inspectorZ" type="number" class="inspector-input" step="10" />
+              </label>
+              <label class="inspector-field" id="inspectorYWrap" hidden>
+                <span>Y</span>
+                <input id="inspectorY" type="number" class="inspector-input" step="10" />
+              </label>
+            </div>
+          </div>
+          <div class="inspector-group">
+            <div class="inspector-group-title">회전</div>
+            <div class="inspector-row">
+              <label class="inspector-field" style="flex:1">
+                <span>각도</span>
+                <input id="inspectorRot" type="number" class="inspector-input" step="15" min="0" max="360" />
+              </label>
+              <button id="inspectorRot90" class="inspector-btn" title="90° 회전">90°</button>
+            </div>
+          </div>
+          <div class="inspector-group">
+            <div class="inspector-group-title">크기 (mm)</div>
+            <div class="inspector-row">
+              <label class="inspector-field">
+                <span>W</span>
+                <input id="inspectorW" type="number" class="inspector-input" step="10" min="50" max="3000" />
+              </label>
+              <label class="inspector-field">
+                <span>D</span>
+                <input id="inspectorD" type="number" class="inspector-input" step="10" min="50" max="3000" />
+              </label>
+              <label class="inspector-field">
+                <span>H</span>
+                <input id="inspectorH" type="number" class="inspector-input" step="10" min="50" max="3000" />
+              </label>
+            </div>
+          </div>
+          <div class="inspector-group" id="inspectorColorWrap">
+            <div class="inspector-group-title">색상</div>
+            <div class="inspector-row">
+              <input id="inspectorColor" type="color" style="width:100%;height:32px;border:none;cursor:pointer;border-radius:4px;" />
+            </div>
+          </div>
+        </div>
+        <button id="inspectorDelete" class="inspector-delete-btn">삭제</button>
+      </div>
+    </aside>
+
+    <!-- 거리 표시 툴팁 -->
+    <div id="measureTooltip" class="measure-tooltip" hidden></div>
+
+    <!-- 토스트 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
