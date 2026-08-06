@@ -1,27 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap");
+@import "./header.css";
 
-:root {
-  --primary: #1e0a18;       /* 딥 다크 마젠타 */
-  --secondary: #7b4d70;     /* 웜 뮤트 퍼플-그레이 */
-  --tertiary: #bd2c89;
-  --accent: #ec008a;        /* 브랜드 핑크 */
-  --accent-hover: #c40073;  /* 다크 핑크 */
-  --accent-gold: #fec00a;   /* 브랜드 골드 */
-  --bg-light: #fdf6fb;      /* 연한 핑크 틴트 오프화이트 */
-  --bg-white: #ffffff;
-  --text: #2d1428;          /* 딥 웜 다크 */
-  --border: #ecd8e8;        /* 소프트 핑크 틴트 */
-  --font-main: "Outfit", "Noto Sans KR", sans-serif;
-  --arrow-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='12' viewBox='0 0 7 12' fill='none'%3E%3Cpath stroke='%231c1c1e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M6 1L1 6l5 5'/%3E%3C/svg%3E");
-  --arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='12' fill='none' viewBox='0 0 7 12'%3E%3Cpath stroke='%231c1c1e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m1 1 5 5-5 5'/%3E%3C/svg%3E");
-}
-
-/* Reset & Basics */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* Body & Global */
 body {
   font-family: var(--font-main);
   color: var(--text);
@@ -30,79 +9,7 @@ body {
   -webkit-font-smoothing: antialiased;
   letter-spacing: -0.5px;
 }
-html {
-  overflow-x: hidden;
-}
-a {
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.3s ease;
-}
-ul {
-  list-style: none;
-}
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* Header */
-#header-placeholder {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.site-header {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  padding: 20px 0;
-  transition: all 0.3s ease;
-}
-.site-header .container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.logo a {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: -0.5px;
-}
-.logo a::after {
-  content: ".";
-  color: var(--accent-gold);
-}
-.gnb {
-  display: flex;
-  gap: 28px;
-  font-weight: 500;
-}
-.gnb a {
-  position: relative;
-  color: var(--secondary);
-  padding-bottom: 4px;
-  font-size: 1rem;
-}
-.gnb a:hover {
-  color: var(--primary);
-}
-.gnb a::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--accent);
-  transition: width 0.3s ease;
-}
-.gnb a:hover::after {
-  width: 100%;
-}
+html { overflow-x: hidden; }
 
 /* Buttons */
 .btn-primary,
@@ -192,9 +99,7 @@ ul {
 }
 
 /* Section Headers */
-.section-header {
-  margin-bottom: 60px;
-}
+.section-header { margin-bottom: 60px; }
 .section-header h2 {
   margin-bottom: 20px;
   font-size: 2.5rem;
@@ -210,17 +115,11 @@ ul {
   margin: 0 auto;
   line-height: 1.6;
 }
-.section-header .point {
-  color: var(--accent);
-}
-.text-center {
-  text-align: center;
-}
+.section-header .point { color: var(--accent); }
+.text-center { text-align: center; }
 
 /* Layouts */
-.contents-section {
-  padding: 100px 0;
-}
+.contents-section { padding: 100px 0; }
 .bg-light {
   background: var(--bg-white);
   border-top: 1px solid var(--border);
@@ -237,9 +136,7 @@ ul {
 .site-footer::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 3px;
   background: var(--accent);
 }
@@ -255,29 +152,19 @@ ul {
   row-gap: 10px;
   font-style: normal;
 }
-
-.contact-info p {
-  color: #a0aec0;
-}
+.contact-info p { color: #a0aec0; }
 .contact-contents {
   display: flex;
   gap: 10px;
   font-size: 1rem;
 }
-.contact-contents h3 {
-  color: #fff;
-  font-size: inherit;
-}
-.contact-contents p {
-  color: #a5a5a5;
-  font-size: inherit;
-}
+.contact-contents h3 { color: #fff; font-size: inherit; }
+.contact-contents p { color: #a5a5a5; font-size: inherit; }
 
-/* Floating Action Button Group */
+/* Floating Action Button */
 .fab-group {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
+  bottom: 30px; right: 30px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -291,41 +178,21 @@ ul {
   border-radius: 50px;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-  transition:
-    transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
-    box-shadow 0.3s;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
   white-space: nowrap;
 }
 .fab-btn:hover {
   transform: translateY(-4px) scale(1.04);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
 }
-.fab-phone {
-  background: #2b6cb0;
-  color: white;
-}
-.fab-phone:hover {
-  background: #2c5282;
-}
-.fab-contact {
-  background: var(--primary);
-  color: white;
-}
-.fab-contact:hover {
-  background: #000;
-}
-.fab-icon {
-  font-size: 1.3rem;
-  line-height: 1;
-}
-.fab-text {
-  font-weight: 600;
-  font-size: 1rem;
-}
+.fab-phone { background: #2b6cb0; color: white; }
+.fab-phone:hover { background: #2c5282; }
+.fab-contact { background: var(--primary); color: white; }
+.fab-contact:hover { background: #000; }
+.fab-icon { font-size: 1.3rem; line-height: 1; }
+.fab-text { font-weight: 600; font-size: 1rem; }
 
-/* ===========================
-   Fade-in 스크롤 애니메이션
-   =========================== */
+/* Fade-in animation */
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -341,49 +208,14 @@ ul {
 }
 
 @media (max-width: 768px) {
-  .site-header .container {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .page-header h1 {
-    font-size: 2.2rem;
-  }
-  .gnb {
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 0.95rem;
-  }
-  .section-header {
-    margin-bottom: 30px;
-  }
-  .section-header h2 {
-    margin-bottom: 10px;
-    font-size: 2rem;
-  }
-  .contents-section {
-    padding: 50px 0;
-  }
-  .contact-actions {
-    flex-direction: column;
-    width: 100%;
-    padding: 0 20px;
-  }
-  .contact-actions a {
-    width: 100%;
-  }
-  .fab-group {
-    bottom: 20px;
-    right: 20px;
-    gap: 10px;
-  }
-  .fab-btn {
-    padding: 12px 18px;
-  }
-  .fab-text {
-    display: none;
-  }
-  .section-preview .link-wrap {
-    flex-direction: column;
-  }
+  .page-header h1 { font-size: 2.2rem; }
+  .section-header { margin-bottom: 30px; }
+  .section-header h2 { margin-bottom: 10px; font-size: 2rem; }
+  .contents-section { padding: 50px 0; }
+  .contact-actions { flex-direction: column; width: 100%; padding: 0 20px; }
+  .contact-actions a { width: 100%; }
+  .fab-group { bottom: 20px; right: 20px; gap: 10px; }
+  .fab-btn { padding: 12px 18px; }
+  .fab-text { display: none; }
+  .section-preview .link-wrap { flex-direction: column; }
 }

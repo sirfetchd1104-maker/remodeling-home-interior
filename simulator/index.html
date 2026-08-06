@@ -6,21 +6,36 @@
   <title>타일 시뮬레이터</title>
   <meta name="description" content="리모델링 전 타일 시공을 3D로 미리 확인하세요" />
   <meta name="theme-color" content="#151719" />
-  <link rel="stylesheet" href="../css/common.css" />
+  <link rel="stylesheet" href="../css/header.css" />
   <link rel="stylesheet" href="./src/style.css" />
   <style>
-    /* 시뮬레이터에서 헤더를 fixed로 고정 */
+    /* === 시뮬레이터 헤더 오버라이드 === */
+
+    /* sticky 해제 — 시뮬레이터는 body overflow:hidden이라 sticky 불필요 */
+    #header-placeholder { position: static; }
+
+    /* 헤더 fixed 고정 + 다크 테마 */
     .site-header {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
+      top: 0; left: 0; width: 100%;
       z-index: 999;
+      background: rgba(20, 24, 28, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
-    /* 헤더 높이(64px)만큼 패널/툴바 아래로 */
-    .panel        { top: calc(64px + 16px); max-height: calc(100vh - 64px - 32px); }
-    .toolbar      { top: calc(64px + 12px); }
-    .mode-banner  { top: calc(64px + 8px); }
+
+    /* 로고 / 링크 색상 다크 테마 */
+    .logo a         { color: #eef3f0; }
+    .logo a::after  { color: #4fc3f7; }
+    .gnb a          { color: rgba(238, 243, 240, 0.65); }
+    .gnb a:hover    { color: #eef3f0; }
+    .gnb a::after   { background-color: #4fc3f7; }
+
+    /* 헤더 높이(64px)만큼 시뮬레이터 UI 아래로 */
+    .panel       { top: calc(64px + 16px); max-height: calc(100vh - 64px - 32px); }
+    .toolbar     { top: calc(64px + 12px); }
+    .mode-banner { top: calc(64px + 8px); }
   </style>
   <script type="importmap">
     {
