@@ -344,6 +344,23 @@
 
     <!-- 토스트 -->
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- 온보딩 오버레이 -->
+    <div id="onboarding" class="onboarding-overlay">
+      <div class="onboarding-card">
+        <h2>타일 시뮬레이터 사용법</h2>
+        <ol class="onboarding-steps">
+          <li><strong>공간 설정</strong> — 왼쪽 패널에서 방 크기와 프리셋을 선택하세요</li>
+          <li><strong>타일 선택</strong> — 타일 종류와 패턴을 골라 벽/바닥에 적용하세요</li>
+          <li><strong>오브젝트 배치</strong> — 양변기, 세면대 등을 드래그로 배치하세요</li>
+          <li><strong>3D 둘러보기</strong> — 마우스 드래그로 회전, 스크롤로 확대/축소</li>
+        </ol>
+        <button id="onboardingClose" class="btn-primary" style="width:100%;margin-top:24px;">시작하기</button>
+        <label class="onboarding-check">
+          <input type="checkbox" id="onboardingHide"> 다시 보지 않기
+        </label>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="./src/main.js"></script>
@@ -351,6 +368,21 @@
     fetch('../components/header.html')
       .then(r => r.text())
       .then(html => { document.getElementById('header-placeholder').innerHTML = html; });
+
+    // Onboarding
+    (() => {
+      const overlay = document.getElementById('onboarding');
+      if (localStorage.getItem('sim-onboarding-hide')) {
+        overlay.hidden = true;
+        return;
+      }
+      document.getElementById('onboardingClose').addEventListener('click', () => {
+        if (document.getElementById('onboardingHide').checked) {
+          localStorage.setItem('sim-onboarding-hide', '1');
+        }
+        overlay.hidden = true;
+      });
+    })();
   </script>
 </body>
 </html>
