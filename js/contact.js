@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ── EmailJS 설정 (가입 후 아래 값을 교체하세요) ──
-    const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // EmailJS > Account > Public Key
-    const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // EmailJS > Email Services > Service ID
-    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // EmailJS > Email Templates > Template ID
+    const EMAILJS_PUBLIC_KEY  = '6Roh5c-BgIrlDHXBe';
+    const EMAILJS_SERVICE_ID  = 'service_dh97bhi';
+    const EMAILJS_TEMPLATE_ID = 'template_ibmn113';
 
     if (typeof emailjs !== 'undefined') {
         emailjs.init(EMAILJS_PUBLIC_KEY);
